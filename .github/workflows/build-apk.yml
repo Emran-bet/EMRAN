@@ -23,6 +23,12 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install buildozer cython==0.29.36
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
       - name: Build EMRAN debug APK
         run: buildozer -v android debug
       - name: Upload APK
