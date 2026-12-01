@@ -10,6 +10,11 @@ from kivy.core.window import Window
 import webbrowser
 import os
 
+FONT = os.path.join(os.path.dirname(__file__), "assets", "NotoNaskhArabic-Regular.ttf")
+
+LabelBase = __import__("kivy.core.text", fromlist=["LabelBase"]).LabelBase
+LabelBase.register(name="Persian", fn_regular=FONT)
+
 Window.clearcolor = get_color_from_hex("#09090B")
 RED = get_color_from_hex("#A30D1B")
 WHITE = get_color_from_hex("#F2F0F0")
@@ -34,18 +39,18 @@ class EmranApp(App):
                                  font_size="30sp", color=WHITE,
                                  size_hint_y=None, height=dp(48)))
         content.add_widget(Label(text="دستیار راهنمای بازیابی حساب واتساپ",
-                                 font_size="15sp", color=MUTED,
+                                 font_name="Persian", font_size="15sp", color=MUTED,
                                  size_hint_y=None, height=dp(34)))
 
         intro = Label(
-            text="برند اختصاصی EMRAN\\nاین برنامه برای بررسی مشکلات ورود و راهنمایی استفاده از مسیرهای رسمی پشتیبانی است. "
+            text="برند اختصاصی EMRAN\nاین برنامه برای بررسی مشکلات ورود و راهنمایی استفاده از مسیرهای رسمی پشتیبانی است. "
                  "محدودیت‌های سرور واتساپ را دور نمی‌زند.",
-            font_size="14sp", color=WHITE, halign="center", valign="middle",
+            font_name="Persian", font_size="14sp", color=WHITE, halign="center", valign="middle",
             size_hint_y=None, height=dp(105))
         intro.bind(size=lambda w, s: setattr(w, "text_size", s))
         content.add_widget(intro)
 
-        self.status = Label(text="یک گزینه را انتخاب کن.", font_size="14sp",
+        self.status = Label(text="یک گزینه را انتخاب کن.", font_name="Persian", font_size="14sp",
                             color=RED, size_hint_y=None, height=dp(70),
                             halign="center", valign="middle")
         self.status.bind(size=lambda w, s: setattr(w, "text_size", s))
@@ -67,7 +72,7 @@ class EmranApp(App):
     def add_action(self, parent, caption, callback):
         btn = Button(text=caption, size_hint_y=None, height=dp(52),
                      background_normal="", background_color=RED,
-                     color=(1, 1, 1, 1), font_size="15sp")
+                     color=(1, 1, 1, 1), font_name="Persian", font_size="15sp")
         btn.bind(on_release=lambda *_: callback())
         parent.add_widget(btn)
 
