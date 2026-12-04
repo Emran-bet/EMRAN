@@ -27,7 +27,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-
+        with:
+          packages: 'platform-tools'
       - name: Install system dependencies
         run: |
           sudo apt-get update
